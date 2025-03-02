@@ -1,4 +1,5 @@
 import os
+import shutil
 from .parser import MonsterFileParser
 
 
@@ -8,8 +9,8 @@ class MonsterFileEditor:
         Initialize the Monster File Editor with the provided gamedata directory path.
         """
         self.gamedata_path = gamedata_path
-        self.monsters = []
-        self.parser = None
+        self.monster_file_path = os.path.join(gamedata_path, "monster.txt")
+        self.modified_monster_file_path = os.path.join(gamedata_path, "monster_modified.txt")
         self.clear_screen()
         self.print_intro()
 
@@ -24,93 +25,77 @@ class MonsterFileEditor:
         """
         Main method to run the Monster File Editor.
         """
-        self.parser = MonsterFileParser(self.gamedata_path)
-        self.monsters = self.parser.get_monsters()
+        mf_parser = MonsterFileParser(self.gamedata_path)
+        monsters = mf_parser.get_monsters()
+        blow_methods = mf_parser.get_blow_methods()
+        blow_effects = mf_parser.get_blow_effects()
 
-        print(f"{len(self.monsters)} monsters loaded from monster.txt.")
-        self.main_menu()
+        print(f"{len(monsters)} monsters read from file.")
+        print(f"{len(blow_methods)} blow methods read from file.")
+        print(f"{len(blow_effects)} blow effects read from file.\n")
 
-    def main_menu(self):
         while True:
-            print("\nMain Menu")
-            print("1. View Monsters")
-            print("2. Edit Monsters")
-            print("3. Exit")
+            print("\n--- Monster File Editor Menu ---")
+            print("1. List Monsters to Edit")
+            print("2. View Monster Attributes (Read-Only)")
+            print("3. Edit and Save Monsters")
+            print("4. Exit")
+            choice = input("Select an option (1-4): ")
 
-            choice = input("Enter your choice: ").strip()
             if choice == '1':
-                self.view_monsters()
+                self.list_monsters(monsters)
             elif choice == '2':
-                self.edit_monsters()
+                self.view_monster_attributes(monsters)
             elif choice == '3':
-                print("Exiting the Monster File Editor.")
+                self.edit_and_save_monsters(monsters, mf_parser)
+            elif choice == '4':
+                print("Exiting Monster File Editor.")
                 break
             else:
-                print("Invalid choice. Please enter 1, 2, or 3.")
+                print("Invalid option. Please try again.")
 
-    def view_monsters(self):
-        print("\nList of Monsters (View Only):")
-        for idx, monster in enumerate(self.monsters, 1):
+    def list_monsters(self, monsters):
+        print("\n--- Listing Monsters ---")
+        for idx, monster in enumerate(monsters[:20], 1):  # Limiting to first 20 for brevity
             print(f"{idx}. {monster.name}")
+        print(f"... and {len(monsters) - 20} more." if len(monsters) > 20 else "")
 
-        input("\nPress Enter to return to the main menu...")
+    def view_monster_attributes(self, monsters):
+        name = input("Enter the monster name to view: ").strip()
+        monster = next((m for m in monsters if m.name.lower() == name.lower()), None)
+        if monster:
+            print(f"\nName: {monster.name}")
+            print(f"Speed: {monster.speed}")
+            print(f"Hit Points: {monster.hit_points}")
+            print(f"Experience: {monster.experience}")
+            print(f"Blows: {monster.blows}")
+            print(f"Flags: {monster.flags}")
+            print(f"Flags Off: {monster.flags_off}")
+            print(f"Description: {monster.description}")
+            print(f"Light: {monster.light}")
+            print(f"Depth: {monster.depth}")
+        else:
+            print("Monster not found.")
 
-    def edit_monsters(self):
+    def edit_and_save_monsters(self, monsters, mf_parser):
         while True:
-            print("\nSelect a Monster to Edit:")
-            for idx, monster in enumerate(self.monsters, 1):
-                print(f"{idx}. {monster.name}")
+            name = input("Enter the monster name to edit (or 'done' to finish): ").strip()
+            if name.lower() == 'done':
+                break
+            monster = next((m for m in monsters if m.name.lower() == name.lower()), None)
+            if not monster:
+                print("Monster not found.")
+                continue
 
-            print(f"{len(self.monsters)+1}. Return to Main Menu")
+            print(f"Editing {monster.name}")
+            monster.speed = int(input(f"Speed ({monster.speed}): ") or monster.speed)
+            monster.hit_points = int(input(f"Hit Points ({monster.hit_points}): ") or monster.hit_points)
+            monster.experience = int(input(f"Experience ({monster.experience}): ") or monster.experience)
+            monster.description = input(f"Description ({monster.description}): ") or monster.description
 
-            try:
-                choice = int(input("Enter your choice: ").strip())
-                if choice == len(self.monsters) + 1:
-                    break
-                elif 1 <= choice <= len(self.monsters):
-                    self.edit_monster_attributes(self.monsters[choice - 1])
-                else:
-                    print("Invalid choice. Please select a valid monster.")
-            except ValueError:
-                print("Invalid input. Please enter a number.")
+        mf_parser.save_monsters(monsters, self.modified_monster_file_path)
+        print(f"Modified monsters saved to {self.modified_monster_file_path}")
 
-    def edit_monster_attributes(self, monster):
-        print(f"\nEditing {monster.name}")
-        print("Leave blank to keep current value.")
-
-        new_name = input(f"Name [{monster.name}]: ").strip()
-        if new_name:
-            monster.name = new_name
-
-        new_speed = input(f"Speed [{monster.speed}]: ").strip()
-        if new_speed.isdigit():
-            monster.speed = int(new_speed)
-
-        new_hp = input(f"Hit Points [{monster.hit_points}]: ").strip()
-        if new_hp.isdigit():
-            monster.hit_points = int(new_hp)
-
-        new_exp = input(f"Experience [{monster.experience}]: ").strip()
-        if new_exp.isdigit():
-            monster.experience = int(new_exp)
-
-        new_desc = input(f"Description [{monster.description}]: ").strip()
-        if new_desc:
-            monster.description = new_desc
-
-        print(f"\n{monster.name} updated successfully.")
-
-        save = input("Save changes to monster.txt? (y/n): ").strip().lower()
-        if save == 'y':
-            self.save_monsters()
-
-    def save_monsters(self):
-        modified_path = os.path.join(self.gamedata_path, "monster_modified.txt")
-        self.parser.save_monsters(self.monsters, modified_path)
-        print(f"Monsters saved to {modified_path}")
-
-        replace = input("Replace original monster.txt with modified version? (y/n): ").strip().lower()
-        if replace == 'y':
-            original_path = os.path.join(self.gamedata_path, "monster.txt")
-            os.replace(modified_path, original_path)
-            print("Original monster.txt replaced successfully.")
+        # Automatically replace the original monster.txt
+        shutil.move(self.modified_monster_file_path, self.monster_file_path)
+        print(f"{self.modified_monster_file_path} has been moved to overwrite {self.monster_file_path}")

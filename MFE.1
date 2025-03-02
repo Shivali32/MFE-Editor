@@ -1,0 +1,62 @@
+.\" Manpage for MFE (Monster File Editor)
+.TH MFE 1 "March 2025" "Version 1.0.0" "Monster File Editor Manual"
+.SH NAME
+MFE \- Monster File Editor for editing monsters in Angband
+.SH SYNOPSIS
+.B python3 app.py
+.I <path-to-angband-gamedata>
+.SH DESCRIPTION
+The Monster File Editor (MFE) is a Python-based command-line tool to view and modify monster attributes in Angband.
+
+It supports reading the \fImonster.txt\fR file and related data files, allowing users to:
+.IP \[bu] 2
+List monsters available in the game.
+.IP \[bu] 2
+View full attributes of specific monsters.
+.IP \[bu] 2
+Edit monster attributes like name, speed, hit points, experience, and description.
+.IP \[bu] 2
+Save the modified \fImonster.txt\fR file directly.
+.IP \[bu] 2
+Automatically replace the original \fImonster.txt\fR after edits.
+.SH USAGE
+Run the program with:
+.PP
+.EX
+python3 app.py /u/sasanyal/angband/lib/gamedata
+.EE
+.SH MENU OPTIONS
+.TP
+1. List Monsters to Edit
+Displays a list of monsters from the game.
+.TP
+2. View Monster Attributes (Read-Only)
+Search and display detailed monster attributes.
+.TP
+3. Edit and Save Monsters
+Modify monster attributes and save changes.
+.TP
+4. Exit
+Close the editor.
+.SH FILES
+.TP
+\fImonster.txt\fR
+Main monster data file.
+.TP
+\fIblow_methods.txt\fR
+Valid blow methods for monsters.
+.TP
+\fIblow_effects.txt\fR
+Valid blow effects for monsters.
+.SH EXAMPLES
+To run the editor and edit monsters:
+.EX
+python3 app.py /u/sasanyal/angband/lib/gamedata
+.EE
+.SH AUTHOR
+SE Team 6
+.SH VERSION
+1.0.0
+.SH NOTES
+Ensure you have write permissions to the \fImonster.txt\fR file.
+Always back up the original file before editing.

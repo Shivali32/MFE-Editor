@@ -24,3 +24,6 @@ Run the program using the following, specifying Angband's gamedata directory:
 
 ## Other Details
 To Do
+
+## Documentation
+See the man page `MFE.1` for full usage instructions.

@@ -111,6 +111,8 @@ class MonsterFileParser:
                         current_monster.light = int(value)
                     elif attr == 'depth':
                         current_monster.depth = int(value)
+                    elif attr == 'shape':
+                        current_monster.shape = value
 
         # Add the parsed monster into the array
         if current_monster:
@@ -221,7 +223,7 @@ class RelatedDataParser:
         """
         Return read blow effects and blow methods.
         """
-        return self.blow_effects, self.blow_methods
+        return self.blow_methods, self.blow_effects
 
     def _read_blow_methods(self, file_path: str):
         """Load blow methods for validation purpose."""

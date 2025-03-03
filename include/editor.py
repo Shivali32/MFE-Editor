@@ -68,6 +68,9 @@ class MonsterFileEditor:
         self.list_monsters(monsters)
 
     def edit_monsters(self, monsters, mf_parser):
+        from .validator import MonsterFileValidator
+        validator = MonsterFileValidator(monsters, mf_parser.get_blow_methods(), mf_parser.get_blow_effects())
+        
         while True:
             name = input("Enter monster name to edit (or 'q' to quit): ").strip()
             if name.lower() == 'q':
@@ -78,6 +81,13 @@ class MonsterFileEditor:
                 print(f"{monster.name} updated.\n")
             else:
                 print("Monster not found.\n")
+
+        invalid_monsters = validator.validate_monsters()
+        if invalid_monsters:
+            print("The following monsters have validation issues and will not be saved:")
+            for monster in invalid_monsters:
+                print(f" - {monster.name}")
+            return
 
         modified_path = os.path.join(self.gamedata_path, "monster_modified.txt")
         mf_parser.save_monsters(monsters, modified_path)

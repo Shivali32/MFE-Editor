@@ -10,6 +10,7 @@ class Monster:
         self.description = ""
         self.light = 0
         self.depth = 0
+        self.shape = ""
     
     def __repr__(self):
         return f"Monster(name='{self.name}', speed={self.speed}, hit_points={self.hit_points})"

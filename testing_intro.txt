@@ -1,0 +1,29 @@
+Pre-requisites
+Make sure Python 3.10 or a later version is installed on your system. The unittest framework, which comes bundled with Python's standard library, is required.
+
+Dependencies for Testing
+The file monster.txt must include properly formatted monster entries.
+
+The files blow_methods.txt and blow_effects.txt should contain correctly structured attack methods and effects.
+
+Executing the Tests
+1. Change to the Project Directory:
+2. Execute All Tests with Unittest:
+python -m unittest discover
+
+This command will automatically locate and execute all test cases within unit_test.py.
+
+3. Execute a Specific Test Case:
+To run a particular test (for example, test_edit_monster_invalid_blow), use the following command:
+
+python tests/test_cases.py
+
+Anticipated Results
+Upon successful execution of all tests, the output will display:
+
+.....
+Ran 5 tests in 0.036s
+
+OK
+
+In case of a test failure, an error message will specify which test did not pass and the reason for the failure.

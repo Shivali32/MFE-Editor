@@ -21,6 +21,10 @@ Run the program using the following, specifying Angband's gamedata directory:
 
     $ python app.py /path/to/angband/gamedata
 
+Run the test cases using the following, specifying MFE directory path in test_cases file:
+
+    $ python -m unittest -v test.test_cases
+
 
 ## Other Details
 To Do

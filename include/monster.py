@@ -1,5 +1,7 @@
 class Monster:
-    def __init__(self):
+    # def __init__(self):
+    def __init__(self, name=None, speed=None, hit_points=None, experience=None, blows=None, flags=None, 
+            flags_off=None, description=None, light=None, depth=None, shape=None):
         self.name = ""
         self.speed = 0
         self.hit_points = 0

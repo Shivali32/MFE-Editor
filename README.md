@@ -21,6 +21,10 @@ Run the program using the following, specifying Angband's gamedata directory:
 
     $ python app.py /path/to/angband/gamedata
 
+Test the program using the following, specifying Angband's gamedata directory in the test_cases file:
+
+    $ python -m unittest -v tests.test_cases
+
 
 ## Other Details
 To Do

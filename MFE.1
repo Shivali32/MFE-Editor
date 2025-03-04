@@ -1,62 +1,99 @@
-.\" Manpage for MFE (Monster File Editor)
-.TH MFE 1 "March 2025" "Version 1.0.0" "Monster File Editor Manual"
+.TH MFE-EDITOR 1 "March 2025" "Version 1.0.0" "ModBand Monster File Editor Manual"
 .SH NAME
-MFE \- Monster File Editor for editing monsters in Angband
+MFE-Editor \- A command-line tool to view, edit, and categorize monsters in Angband's monster.txt file.
 .SH SYNOPSIS
 .B python3 app.py
-.I <path-to-angband-gamedata>
+.RI [ path_to_gamedata_directory ]
 .SH DESCRIPTION
-The Monster File Editor (MFE) is a Python-based command-line tool to view and modify monster attributes in Angband.
+The ModBand Monster File Editor (MFE) is a tool designed to help users edit monsters defined in Angband's \fImonster.txt\fR file. 
+It supports editing various monster attributes, categorization based on the \fBbase:\fR attribute, and viewing of monster data.
 
-It supports reading the \fImonster.txt\fR file and related data files, allowing users to:
-.IP \[bu] 2
-List monsters available in the game.
-.IP \[bu] 2
-View full attributes of specific monsters.
-.IP \[bu] 2
-Edit monster attributes like name, speed, hit points, experience, and description.
-.IP \[bu] 2
-Save the modified \fImonster.txt\fR file directly.
-.IP \[bu] 2
-Automatically replace the original \fImonster.txt\fR after edits.
+.SH FEATURES
+.TP
+.B 1. List Monsters
+Display a paginated list of all monsters read from the monster.txt file.
+
+.TP
+.B 2. View Monster Attributes
+Allows the user to enter a monster's name and view its complete attributes such as:
+.RS
+.IP \[bu] Name
+.IP \[bu] Speed
+.IP \[bu] Hit Points
+.IP \[bu] Experience
+.IP \[bu] Blows (up to 4)
+.IP \[bu] Flags
+.IP \[bu] Flags-off
+.IP \[bu] Description
+.IP \[bu] Light
+.IP \[bu] Depth
+.IP \[bu] Shape
+.IP \[bu] Base (Category)
+.RE
+
+.TP
+.B 3. View-Only Monster List
+Similar to "List Monsters" but without the option to edit or navigate.
+
+.TP
+.B 4. Edit and Save Monsters
+Allows editing of multiple monsters, with support for modifying:
+.RS
+.IP \[bu] Name
+.IP \[bu] Speed
+.IP \[bu] Hit Points
+.IP \[bu] Experience
+.IP \[bu] Blows (method, effect, damage)
+.IP \[bu] Flags and Flags-off
+.IP \[bu] Description
+.IP \[bu] Light
+.IP \[bu] Depth
+.IP \[bu] Shape
+.IP \[bu] Base
+.RE
+Saves changes into a new file, with the option to replace the original \fImonster.txt\fR file (after creating a backup).
+
+.TP
+.B 5. List Monster Categories
+Displays all unique monster categories based on the \fBbase:\fR attribute. The user can select a category to list all monsters belonging to it.
+If no \fBbase\fR attribute is defined for a monster, it is categorized under \fBUnknown\fR.
+
+.TP
+.B 6. Exit
+Exit the editor safely.
+
 .SH USAGE
-Run the program with:
-.PP
+To run the editor:
 .EX
-python3 app.py /u/sasanyal/angband/lib/gamedata
+$ python3 app.py /path/to/gamedata
 .EE
-.SH MENU OPTIONS
-.TP
-1. List Monsters to Edit
-Displays a list of monsters from the game.
-.TP
-2. View Monster Attributes (Read-Only)
-Search and display detailed monster attributes.
-.TP
-3. Edit and Save Monsters
-Modify monster attributes and save changes.
-.TP
-4. Exit
-Close the editor.
+
 .SH FILES
 .TP
-\fImonster.txt\fR
-Main monster data file.
+.I monster.txt
+The file containing monster definitions to be edited.
 .TP
-\fIblow_methods.txt\fR
-Valid blow methods for monsters.
+.I blow_methods.txt
+File containing valid attack methods for validation.
 .TP
-\fIblow_effects.txt\fR
-Valid blow effects for monsters.
+.I blow_effects.txt
+File containing valid attack effects for validation.
+
 .SH EXAMPLES
-To run the editor and edit monsters:
+Run the editor with the game data directory:
 .EX
-python3 app.py /u/sasanyal/angband/lib/gamedata
+$ python3 app.py /u/sasanyal/angband/lib/gamedata
 .EE
+
 .SH AUTHOR
 SE Team 6
+
 .SH VERSION
-1.0.0
+Version 1.0.0
+
+.SH SEE ALSO
+angband(6)
+
 .SH NOTES
-Ensure you have write permissions to the \fImonster.txt\fR file.
-Always back up the original file before editing.
+- Ensure the provided gamedata directory contains all required files.
+- Always backup your gamedata before making bulk changes.

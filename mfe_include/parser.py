@@ -113,12 +113,54 @@ class MonsterFileParser:
                         current_monster.depth = int(value)
                     elif attr == 'shape':
                         current_monster.shape = value
+                    elif attr == 'base':
+                        current_monster.base = value
 
-        # Add the parsed monster into the array
         if current_monster:
             monsters.append(current_monster)
 
         return monsters
+
+    def save_monsters(self, monsters: List[Monster], output_path: str):
+        """
+        Save the list of monsters back into a monster.txt-style file.
+        """
+        with open(output_path, 'w', encoding='utf-8') as f:
+            for monster in monsters:
+                f.write(f"name:{monster.name}\n")
+                f.write(f"speed:{monster.speed}\n")
+                f.write(f"hit-points:{monster.hit_points}\n")
+                f.write(f"experience:{monster.experience}\n")
+
+                for blow in monster.blows:
+                    blow_str = blow['method']
+                    if blow['effect']:
+                        blow_str += f":{blow['effect']}"
+                        if blow['damage']:
+                            blow_str += f":{blow['damage']}"
+                    f.write(f"blow:{blow_str}\n")
+
+                if monster.flags:
+                    f.write(f"flags:{' | '.join(monster.flags)}\n")
+
+                if monster.flags_off:
+                    f.write(f"flags-off:{' | '.join(monster.flags_off)}\n")
+
+                if monster.description:
+                    f.write(f"description:{monster.description}\n")
+
+                if monster.light:
+                    f.write(f"light:{monster.light}\n")
+
+                f.write(f"depth:{monster.depth}\n")
+
+                if monster.shape:
+                    f.write(f"shape:{monster.shape}\n")
+
+                if monster.base:
+                    f.write(f"base:{monster.base}\n")
+
+                f.write("\n")
 
     def _parse_hit_points(self, hp_str: str) -> int:
         """Parse hit points which can be a fixed number or dice notation.

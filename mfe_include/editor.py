@@ -1,5 +1,5 @@
 import os
-from include.parser import MonsterFileParser
+from .parser import MonsterFileParser
 
 
 class MonsterFileEditor:
@@ -31,8 +31,7 @@ class MonsterFileEditor:
             print("2. View Monster Attributes")
             print("3. View-Only Monster List")
             print("4. Edit and Save Monsters")
-            print("5. List Monster Categories")
-            print("6. Exit")
+            print("5. Exit")
             choice = input("Enter your choice: ")
 
             if choice == '1':
@@ -44,43 +43,11 @@ class MonsterFileEditor:
             elif choice == '4':
                 self.edit_monsters(monsters, mf_parser)
             elif choice == '5':
-                self.list_monster_categories(monsters)
-            elif choice == '6':
                 print("Exiting the Monster File Editor.")
                 break
             else:
                 print("Invalid choice. Try again.\n")
 
-    # ✅ New minimal addition for categories:
-    def list_monster_categories(self, monsters):
-        categories = {}
-        for monster in monsters:
-            category = monster.base if monster.base else "Unknown"
-            categories.setdefault(category, []).append(monster.name)
-
-        if not categories:
-            print("No categories found.\n")
-            return
-
-        category_list = list(categories.keys())
-        print("\nMonster Categories:")
-        for idx, category in enumerate(category_list, start=1):
-            print(f"{idx}. {category}")
-
-        try:
-            selected_idx = int(input("\nEnter the category number to list monsters: "))
-            if selected_idx < 1 or selected_idx > len(category_list):
-                print("Invalid category number.\n")
-                return
-            selected_category = category_list[selected_idx - 1]
-            print(f"\nMonsters in '{selected_category}' category:")
-            for name in categories[selected_category]:
-                print(f"- {name}")
-            print()
-        except ValueError:
-            print("Invalid input. Please enter a number.\n")
-
-    # 🔹 Your existing methods below remain untouched
     def list_monsters(self, monsters):
         for idx, monster in enumerate(monsters, start=1):
             print(f"{idx}. {monster.name}")
@@ -101,10 +68,6 @@ class MonsterFileEditor:
         self.list_monsters(monsters)
 
     def edit_monsters(self, monsters, mf_parser):
-
-        # Existing edit logic here (unchanged)
-        pass
-
         from .validator import MonsterFileValidator
         validator = MonsterFileValidator(monsters, mf_parser.get_blow_methods(), mf_parser.get_blow_effects())
         
@@ -173,7 +136,6 @@ class MonsterFileEditor:
         monster.flags = set(input(f"Flags (separated by |) [{ ' | '.join(monster.flags) }]: ").split('|'))
         monster.flags_off = set(input(f"Flags-Off (separated by |) [{ ' | '.join(monster.flags_off) }]: ").split('|'))
 
-
     def print_monster_attributes(self, monster):
         print(f"Name: {monster.name}")
         print(f"Speed: {monster.speed}")
@@ -184,5 +146,4 @@ class MonsterFileEditor:
         print(f"Flags-Off: {monster.flags_off}")
         print(f"Description: {monster.description}")
         print(f"Light: {monster.light}")
-        print(f"Depth: {monster.depth}")
-        print(f"Base: {monster.base}\n")
+        print(f"Depth: {monster.depth}\n")

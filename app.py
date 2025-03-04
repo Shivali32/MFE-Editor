@@ -5,7 +5,7 @@
 '''
 
 import sys
-from mfe_include.editor import MonsterFileEditor
+from include.editor import MonsterFileEditor
 
 
 def main():

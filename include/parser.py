@@ -83,8 +83,11 @@ class MonsterFileParser:
                         current_monster.depth = int(value)
                     elif attr == 'shape':
                         current_monster.shape = value
+
                     elif attr == 'base':
                         current_monster.base = value  # ✅ Minimal addition here
+
+
 
         if current_monster:
             monsters.append(current_monster)
@@ -119,6 +122,11 @@ class RelatedDataParser:
         self.blow_effects = self._read_blow_effects(blow_effects_path)
 
     def get_related_data(self):
+
+        """
+        Return read blow effects and blow methods.
+        """
+
         return self.blow_methods, self.blow_effects
 
     def _read_blow_methods(self, file_path: str):
